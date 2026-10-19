@@ -1,10 +1,15 @@
 #include <string>
 #include <vector>
 #ifndef Mahjong_H
-#define Majong_H
+#define Mahjong_H
 using namespace std;
 
-string tile;
+vector<string> allTiles = {
+    "1 Character",
+    "1 Dot",
+    "1 Bamboo"
+
+};
 
 class Mahjong
 {
@@ -15,7 +20,7 @@ class Mahjong
         void setName();
         void setTile();
         void printBoard();
-
+        void printFinalBoard();
 
         string getName();
         string drawTiles();
@@ -23,7 +28,8 @@ class Mahjong
         string pongTile();
         string seungTile();
 
-        
+        ~Mahjong();
+
     private:
         string name;
         vector <string> hand;

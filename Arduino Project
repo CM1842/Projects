@@ -1,0 +1,29 @@
+#include <LiquidCrystal.h>
+
+int lightPin = A5;
+LiquidCrystal lcd(2,3,4,5,6,7);
+
+void setup()
+{
+  Serial.begin(9600); // testing
+  lcd.begin(16,2);
+}
+
+void loop()
+{
+  int reading = analogRead(lightPin);
+
+  if(reading > 260)
+  {
+    lcd.display();
+    lcd.setCursor(1,0);
+    lcd.print("Welcome Collin");
+  }
+  else
+  {
+    lcd.clear();
+    lcd.noDisplay();
+  }
+  Serial.println(reading); //testing
+  delay(1000); //testing 
+}

@@ -31,7 +31,6 @@ class Mahjong
     private:
         string name;
         vector <string> hand;
-
 };
 #endif
 

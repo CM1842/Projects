@@ -2,6 +2,7 @@
 #include <string>
 #include <random>
 #include "Mahjong.h"
+using namespace std;
 
 vector<string> allTiles = {
     "1 Character",
@@ -52,7 +53,7 @@ Mahjong::Mahjong(string name, vector<string> hand)
 //set the hand for each player
 
 string Mahjong::getName()
-{
+{ 
     cout << "Enter Player Name: ";
     cin >> name;
     return name;
@@ -70,17 +71,32 @@ void Mahjong::shuffleTiles()
     shuffle(allTiles.begin(), allTiles.end() , g);
 
     //test
-    for(int i = 0; i < allTiles.size(); i++)
+    /*for(int i = 0; i < allTiles.size(); i++)
     {
-        cout << allTiles[i] << ", ";
-    }
+        cout << "\n" << allTiles[i] << ", ";
+    } */
 }
 
 string Mahjong::getHand() // only distributes 13 tiles, so add 14 tiles for first player
 {
     for(int i = 0; i <= 13; i++)
     {
-        
+        hand.push_back("");
+        hand.back().swap(allTiles[0]);
+        allTiles.erase(allTiles.begin());
     }
+
+    //test
+    for(int i = 0; i < hand.size(); i++)
+    {
+        cout << "\n" << hand[i] << ", ";
+    } 
+    
+    return hand.back();
+}
+
+void Mahjong::setHand(vector<string> hand)
+{
+    this -> hand = hand;
 }
 

@@ -14,5 +14,7 @@ int main()
    Mahjong game("Collin", {});
     cout << game.getName();
     game.shuffleTiles();
+    //game.getHand();
+    cout << game.getHand();
     return 0;
 }

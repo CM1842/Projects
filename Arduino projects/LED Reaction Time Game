@@ -1,0 +1,143 @@
+int bluePin = 4;
+int redPin = 5;
+int greenPin = 6;
+int yellowPin = 7;
+
+int buttonAPin = 10;
+int buttonBPin = 11;
+int buttonCPin = 12;
+int buttonDPin = 13;
+
+int selectedPin = 0;
+bool indicator = LOW;
+bool clicked = LOW;
+unsigned long startTime = 0;
+int randomTime = 0;
+
+int points = 0;
+int wrong = 0;
+bool gameOver = false;
+
+void setup()
+{
+  Serial.begin(9600);
+
+  pinMode(bluePin, OUTPUT);
+  pinMode(buttonAPin, INPUT_PULLUP);
+
+  pinMode(redPin, OUTPUT);
+  pinMode(buttonBPin, INPUT_PULLUP);
+
+  pinMode(greenPin, OUTPUT);
+  pinMode(buttonCPin, INPUT_PULLUP);
+
+  pinMode(yellowPin, OUTPUT);
+  pinMode(buttonDPin, INPUT_PULLUP);
+}
+
+void loop()
+{ 
+  if(gameOver == false)
+  {
+    if(wrong >= 3)
+    {
+      gameOver = true;
+      Serial.print("Score: ");
+      Serial.println(points);
+    }
+
+    colorLoop();
+
+    if(indicator == HIGH && clicked == LOW)
+    {
+      if((digitalRead(buttonAPin) == LOW && selectedPin == bluePin) ||
+        (digitalRead(buttonBPin) == LOW && selectedPin == redPin) ||
+        (digitalRead(buttonCPin) == LOW && selectedPin == greenPin) ||
+        (digitalRead(buttonDPin) == LOW && selectedPin == yellowPin))
+      {
+        points = points + 1;
+        Serial.println(points);
+
+        digitalWrite(buttonAPin, HIGH);
+        digitalWrite(buttonBPin, HIGH);
+        digitalWrite(buttonCPin, HIGH);
+        digitalWrite(buttonDPin, HIGH);
+
+        analogWrite(selectedPin, 0);
+        startTime = millis();
+        indicator = LOW;
+        clicked = LOW;
+      }
+      else if((digitalRead(buttonAPin) == LOW && selectedPin != bluePin) ||
+              (digitalRead(buttonBPin) == LOW && selectedPin != redPin) ||
+              (digitalRead(buttonCPin) == LOW && selectedPin != greenPin) ||
+              (digitalRead(buttonDPin) == LOW && selectedPin != yellowPin))
+      {
+        wrong = wrong + 1;
+        Serial.println("Wrong");
+
+        digitalWrite(buttonAPin, HIGH);
+        digitalWrite(buttonBPin, HIGH);
+        digitalWrite(buttonCPin, HIGH);
+        digitalWrite(buttonDPin, HIGH);
+
+        analogWrite(selectedPin, 0);
+        startTime = millis();
+        indicator = LOW;
+        clicked = LOW;
+      }
+    }
+
+  }
+  else
+  {
+    analogWrite(bluePin, 0);
+    analogWrite(redPin, 0);
+    analogWrite(greenPin, 0);
+    analogWrite(yellowPin, 0);
+
+    return;
+  }
+}
+
+void colorLoop()
+{
+  if(randomTime == 0)
+  {
+    randomTime = random(1,3) * 1000;
+  }
+
+  if(millis() - startTime >= randomTime)
+  {
+    analogWrite(selectedPin, 225);
+    indicator = HIGH;
+    if((millis() % 10000) == 0)
+    {
+      startTime = millis();
+    }
+  }
+  else
+  {
+    int randomNumber = random(1,5);
+
+    if(randomNumber == 1)
+    {
+      selectedPin = bluePin;
+    }
+    else if(randomNumber == 2)
+    {
+      selectedPin = redPin;
+    }
+    else if(randomNumber == 3)
+    {
+      selectedPin = greenPin;
+    }
+    else
+    {
+      selectedPin = yellowPin;
+    }
+    
+    analogWrite(selectedPin, 0);
+    indicator = LOW;
+  }
+}
